@@ -1,33 +1,28 @@
 from local_llm import generate
 
+SYSTEM_PROMPT = """
+    You are an AI agent.
+    Be concise and return actionable steps. And to the point answer only.
+"""
 
-def analyze_task(task):
+TEST_QUESTION = """
+    What is harness Engineering?
+"""
+
+
+def test_ask(question):
 
     response = generate(
-        prompt=f"Analyze this task: {task}",
-
-        system_prompt="""
-        You are an AI agent.
-        Be concise and return actionable steps.
-        """
+        prompt=question,
+        system_prompt=SYSTEM_PROMPT
     )
 
     return response
 
 
-def summarize(text):
-
-    return generate(
-        prompt=f"Summarize this text: {text}",
-        max_tokens=256
-    )
-
-
 def main():
 
-    result = analyze_task(
-        "Build an AI agent that organizes files."
-    )
+    result = test_ask(TEST_QUESTION)
 
     print(result)
 
