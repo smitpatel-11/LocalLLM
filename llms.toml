@@ -1,0 +1,55 @@
+# Settings for easy(), mid() and hard().
+# After changing a local model, context or threads, run: python setup_models.py
+# Prompts, max_tokens, temperature and thinking take effect without setup.
+
+[defaults]
+provider = "ollama"
+base_url = "http://127.0.0.1:11434/v1"
+context = 8192          # tokens for input and output together; more uses more RAM
+temperature = 0.2
+timeout = 600           # seconds
+threads = 0             # 0 = setup measures the fastest value
+
+
+# Delete a level to do without it, or add your own: [levels.coder]
+# A local model is a name from ollama.com/library, or hf.co/owner/repo:QUANT
+
+[levels.easy]
+model = "hf.co/LiquidAI/LFM2.5-1.2B-Instruct-GGUF:Q4_K_M"
+max_tokens = 300
+thinking = false
+prompt = """
+Do the task immediately. Return only the result, with no explanation.
+"""
+
+[levels.mid]
+model = "qwen3.5:4b-q4_K_M"
+max_tokens = 1500
+thinking = false
+prompt = """
+You are a practical assistant. Be clear and concise, and answer to the point.
+If you have tools, use them to do the work instead of describing it.
+"""
+
+[levels.hard]
+model = "hf.co/LiquidAI/LFM2.5-8B-A1B-GGUF:Q4_K_M"
+temperature = 0.0
+max_tokens = 4000       # includes thinking
+thinking = true
+alone = true            # unload the other local models while this one runs
+prompt = """
+You are an expert engineer. If you have tools, use them to do the work instead of
+describing it. Be concise.
+"""
+
+# To move a level to a cloud API, replace its section with something like this.
+# The key is read from the environment variable named in api_key_env.
+#
+# [levels.hard]
+# provider = "openai"                      # any OpenAI-compatible API
+# base_url = "https://api.example.com/v1"
+# api_key_env = "EXAMPLE_API_KEY"
+# model = "their-model-name"
+# context = 100000
+# max_tokens = 4000
+# prompt = """..."""
