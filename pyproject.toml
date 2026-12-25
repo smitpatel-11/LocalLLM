@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "local-llms"
+version = "0.1.0"
+description = "easy(), mid() and hard() LLM functions for agentic workflows"
+requires-python = ">=3.11"
+dependencies = ["openai", "psutil", "pydantic>=2", "requests"]
+
+[tool.setuptools]
+py-modules = ["llms", "setup_models"]
